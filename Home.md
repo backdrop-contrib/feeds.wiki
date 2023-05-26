@@ -10,3 +10,4 @@ Feeds tutorials/examples:
 The Feeds module for Backdrop CMS is almost exactly the same as the Feeds module for Drupal 7. Most Drupal 7 documentation will also apply to the Backdrop CMS version of the module:
 
 * [The Site Builders Guide to Feeds (Drupal 7)](https://www.drupal.org/docs/7/modules/feeds/the-site-builders-guide-to-feeds/introduction)
+* [Drupal 101: What I learnt from hours of troubleshooting Feeds](https://chenhuijing.com/blog/drupal-101-what-i-learnt-from-hours-of-troubleshooting-feeds/)
