@@ -1,6 +1,6 @@
 An import and aggregation framework for Backdrop. Import or aggregate data as nodes, users, taxonomy terms or simple database records.
 
-Here are some resources to help with Feeds module. 
+## Here are some resources to help with Feeds module. 
 
 Start with the modules [README File](https://github.com/backdrop-contrib/feeds#readme).
 
