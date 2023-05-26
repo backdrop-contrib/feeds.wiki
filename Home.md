@@ -6,3 +6,7 @@ Feeds tutorials/examples:
 
 * [Creating a Vendor Directory](https://learn-backdrop.simplo.site/user-guide/tutorial/vendor-directory/creating-a-feed) - Example of how to import a speadsheet of data into a website using feeds. In this case, uploading a list of vendors into a vendor directory on a BackdropCMS sample site.
 * [Simple WordPress content import](https://backdrop-tuts.club/tutorials/feeds-import-simple-wordpress-content-import)
+
+The Feeds module for Backdrop CMS is almost exactly the same as the Feeds module for Drupal 7. Most Drupal 7 documentation will also apply to the Backdrop CMS version of the module:
+
+* [The Site Builders Guide to Feeds (Drupal 7)](https://www.drupal.org/docs/7/modules/feeds/the-site-builders-guide-to-feeds/introduction)
