@@ -78,7 +78,7 @@ The state of the importing process. The import stages are: fetching stage, parsi
 
 # Mapping
 
-A mapping is a rule that tells a processor which feed item properties should be placed where on a Drupal entity. For example, if a processor is being used to create nodes based on feed items, a mapping can specify that the title of a feed item should used as the node's title, or it can map other feed item properties to specified fields. Similarly, if a processor is being used to create users based on feed items, a mapping can specify that feed item's 'E-mail address' property should be used as the user's email address.
+A mapping is a rule that tells a processor which feed item properties should be placed where on a Backdrop entity. For example, if a processor is being used to create nodes based on feed items, a mapping can specify that the title of a feed item should used as the node's title, or it can map other feed item properties to specified fields. Similarly, if a processor is being used to create users based on feed items, a mapping can specify that feed item's 'E-mail address' property should be used as the user's email address.
 
 A mapping connects a Mapping Source to a Mapping Target.
 
