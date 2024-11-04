@@ -153,4 +153,54 @@ $properties['content_type'] = array(
   );
 ```
 
+# Programmatic operations
+
+## Create a feed node programmatically
+
+This example demonstrates how to create a [Feed node](http://drupal.org/node/622710) programmatically. It assumes that there is an [Importer](http://drupal.org/node/622710) configured and attached to the content type 'feed'. The Importer uses an HTTP fetcher.
+
+```
+$node = entity_create('node', array(
+  'type' => 'feed',
+  'title' => 'My feed',
+));
+$node->feeds['FeedsHTTPFetcher']['source'] = 'http://example.com/rss.xml';
+$node->save();
+```
+
+## Auto node title
+
+If you want automatic node title from the feed URL, you can use this snippet below.
+
+```
+feeds_include_library('common_syndication_parser.inc', 'common_syndication_parser');
+feeds_include_library('http_request.inc', 'http_request');
+
+$node = entity_create('node', array(
+  'type' => 'feed',
+  'title' => '',
+));
+
+$feed = http_request_get($url);
+if (!empty($feed->data)) {
+  $feed = common_syndication_parser_parse($feed->data);
+  if (!empty($feed['title'])) {
+    $node->title = $feed['title'];
+  }
+$node->feeds['FeedsHTTPFetcher']['source'] = 'http://example.com/rss.xml'; 
+$node->save();
+```
+
+## Trigger import programmatically
+
+This example shows how to import a feed programmatically. It can be read in continuation of the previous example.
+
+```
+// Using Batch API (user will see a progress bar).
+feeds_batch_set(t('Importing'), 'import', 'my_importer_id', $node->nid);
+// Not using Batch API (complete import within current page load)
+while (FEEDS_BATCH_COMPLETE != feeds_source('my_importer_id', $node->nid)->import());
+```
+
+Note: To do this with a stand alone feeds importer (that is, if the importer form is not a node), you set the `$node->nid` to zero.
 
