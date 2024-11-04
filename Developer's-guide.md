@@ -84,9 +84,73 @@ Feeds allows other modules to define additional mapping targets by way of alter 
 
 Here is a step by step guide showing how to implement a new mapping target.
 
-## ) Implement target alter hook
+## 1) Implement target alter hook
 
 First the presence of an additional mapping target needs to be declared to Feeds. This is done by implementing an alter hook that modifies the array of available mapping targets. Additional mapping targets must have a name, a description and a callback. Name and description are used on the mapping form of a processor, the callback is invoked if a site builder has added the mapping target to a processor configuration and a feed item is presently being imported.
 
 There are different target alter hooks for node and term processors; they are documented in `feeds.api.php`. This guide focuses on extending the node processor.
+
+```
+/**
+ * Implements hook_feeds_processor_targets_alter().
+ */
+function mymodule_feeds_processor_targets_alter(&$targets, $type, $bundle) {
+  if ($type == 'node' && $bundle == 'my_content_type') {
+    $targets['my_target_field'] = array(
+      'name' => t('My Target Field'),
+      'description' => t('Shows up in legend on mapping form.'),
+      'callback' => 'mymodule_set_target', // See 2)
+    );
+  }
+}
+```
+
+## 2) Implement callback
+
+Now all that is left is to implement the callback.
+
+```
+/**
+ * Mapping callback.
+ */
+function mymodule_set_target($source, $entity, $target, $value, $mapping) {
+  $entity->{$target}[$entity->language][0]['value'] = $value;
+  if (isset($source->importer->processor->config['input_format'])) {
+    $entity->{$target}[$entity->language][0]['format'] =
+      $source->importer->processor->config['input_format'];
+  }
+}
+```
+
+## Frequently asked questions on Mapping
+
+_Where can I learn more than what's documented here?_
+
+For further information, look at code. A good place to start reading is `mappers/content.inc` or for a more advanced example, `mappers/filefield.inc`. For learning more about the internal gears of mapping in Feeds, refer to the [Doxygen documentation's](http://labs.treehouseagency.com/feeds-docs/) module section.
+
+_Should I submit my mapper as a patch to Feeds?_
+
+Generally speaking, the most preferable location for a mapper integration is the module that is home to the mapping target.
+
+If this is not possible (e. g. for core modules like taxonomy) a mapper can be implemented as a patch to Feeds. Another reason why a mapper would be included with Feeds is that the integrated module is very popular (e.g. Filefield, Date modules).
+
+For easing maintenance, mappers that are included in Feeds must have tests verifying their functionality.
+
+`I can't find a mapper for targets like the node title`
+
+Simple mapping targets on the subject of the processor - for example the node title or the node body field in `FeedsNodeProcessor` - are implemented natively in the `getMappingTargets()` and `setTargetElement()` methods of the processors themselves. These appear in the Feeds UI under Mapping. For example:
+
+* `FeedsNodeProcessor.inc`: Defines the Base Node Fields, such as Node ID, User ID, User Name, User Mail, Published Status, etc.
+* `FeedsEntityProcessor.inc`: Custom Entities get the targets fields using the properties defined at the `hook_entity_property_info()`. For Feeds to read the properties it is necessary to define the setter callback to `entity_property_verbatim_set`:
+
+```
+$properties['content_type'] = array(
+    'label' => t("Content Type"),
+    'type' => 'text',
+    'description' => t("Content Type."),
+    'schema field' => 'content_type',
+    'setter callback' => 'entity_property_verbatim_set',//for Feeds Mapping. Won't show otherwise!
+  );
+```
+
 
